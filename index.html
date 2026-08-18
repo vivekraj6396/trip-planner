@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trip Planner</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="logo.png" type="image/x-icon">
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="logo">✈️ Trip Planner</div>
+        <nav>
+            <a href="index.html" class="active">🏠 <span>Home</span></a>
+            <a href="add-trip.html">🧳 <span>My Trips</span></a>
+            <a href="expenses.html">💰 <span>Expenses</span></a>
+            <a href="calendar.html">📅 <span>Calendar</span></a>
+            <a href="locations.html">📍 <span>Locations</span></a>
+            <a href="history.html">🕘 <span>History</span></a>
+        </nav>
+    </aside>
+
+    <main class="main">
+        <header class="topbar">
+            <h2>Dashboard</h2>
+            <div class="user">👋 Welcome</div>
+        </header>
+
+        <section class="welcome">
+            <h1>Plan your next adventure 🌍</h1>
+            <p>Organize your trips, expenses and places in one simple dashboard.</p>
+        </section>
+
+        <section class="action-cards">
+            <div class="card">
+                <div class="card-icon">✈️</div>
+                <h3>Add Trip</h3>
+                <p>Create a new trip, add destinations, members and expected budget.</p>
+                <button onclick="window.location.href='add-trip.html'">Plan Trip</button>
+            </div>
+            <div class="card">
+                <div class="card-icon">💰</div>
+                <h3>Expense Calculator</h3>
+                <p>Track group expenses and calculate each member's share.</p>
+                <button onclick="window.location.href='expenses.html'">
+                Calculate</button>
+            </div>
+            <div class="card">
+                <div class="card-icon">📅</div>
+                <h3>Calendar</h3>
+                <p>Track your travel days and daily activities.</p>
+                <button onclick="window.location.href='calendar.html'">Open Calendar</button>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">📍</div>
+                <h3>Add Location</h3>
+                <p>Save places you visited and rate your experience.</p>
+                <button onclick="window.location.href='locations.html'">Add Location</button>
+            </div>
+        </section>
+        <section class="bottom-section">
+            <div class="panel">
+                <div class="panel-header">
+                    <h2>Recent Trip</h2>
+                    <a href="add-trip.html">+ Add Trip</a>
+                </div>
+                <div id="recentTrip"></div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-header">
+                    <h2>Quick Summary</h2>
+                </div>
+
+                <div class="summary">
+                    <div class="summary-item">
+                        <span>Total Trips</span>
+                        <strong id="totalTrips">0</strong>
+                    </div>
+                    <div class="summary-item">
+                        <span>Total Spent</span>
+                        <strong id="totalSpent">₹0</strong>
+                    </div>
+                    <div class="summary-item">
+                        <span>Places</span>
+                        <strong id="totalPlaces">0</strong>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <p><strong>&copy; VIVEK</strong></p>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>

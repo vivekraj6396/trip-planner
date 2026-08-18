@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Trip - Trip Planner</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="logo.png" type="image/x-icon">
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="logo">✈️ Trip Planner</div>
+        <nav>
+            <a href="index.html">🏠 <span>Home</span></a>
+            <a href="#" class="active">🧳 <span>My Trips</span></a>
+            <a href="expenses.html">💰 <span>Expenses</span></a>
+            <a href="calendar.html">📅 <span>Calendar</span></a>
+            <a href="locations.html">📍 <span>Locations</span></a>
+            <a href="history.html">🕘 <span>History</span></a>
+        </nav>
+    </aside>
+    <main class="main">
+        <header class="topbar">
+            <h2>Add New Trip</h2>
+            <a href="index.html" class="back-link">← Back</a>
+        </header>
+        <section class="page-intro">
+            <h1>Plan your journey ✈️</h1>
+            <p>Add your trip details and travel members.</p>
+        </section>
+        <form id="tripForm">
+            <div class="form-panel">
+                <h2>📍 Journey Details</h2>
+                <p class="section-text">Enter your starting point and destinations.</p>
+                <div class="form-group">
+                    <label for="source">Journey Source</label>
+                    <input type="text" id="source" placeholder="e.g. Bhubaneswar" required>
+                </div>
+                <div class="form-group">
+                    <label>Destination</label>
+                    <div id="destinationContainer">
+                        <div class="dynamic-input">
+                            <input type="text" name="destination" placeholder="e.g. Goa" required>
+                        </div>
+                    </div>
+                    <button type="button" class="secondary-button" id="addDestination">+ Add Destination</button>
+                </div>
+            </div>
+            <div class="form-panel">
+                <h2>📅 Trip Dates</h2>
+                <p class="section-text">Select when your journey starts and ends.</p>
+
+                <div class="two-column">
+                    <div class="form-group">
+                        <label for="startDate">Start Date</label>
+                        <input type="date" id="startDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="endDate">End Date</label>
+                        <input type="date" id="endDate" required>
+                    </div>
+                </div>
+
+                <!-- Duration -->
+                <div class="duration-box">
+                    <span>⏱️ Trip Duration</span>
+                    <strong id="duration">Select dates</strong>
+                </div>
+            </div>
+            <div class="form-panel">
+                <h2>💰 Expected Expense</h2>
+                <p class="section-text">Set an estimated budget for the entire trip.</p>
+
+                <div class="form-group">
+                    <label for="budget">Expected Total Expense</label>
+                    <input type="number" id="budget" placeholder="e.g. 35000" min="0" required>
+                </div>
+            </div>
+            <div class="form-panel">
+                <h2>👥 Travel Members</h2>
+                <p class="section-text">Add everyone joining the trip. Their expenses can be tracked separately later.</p>
+
+                <div class="form-group">
+                    <label for="memberCount">Number of Members</label>
+                    <input type="number" id="memberCount" min="1" max="50" placeholder="e.g. 4" required>
+                </div>
+
+                <div id="membersContainer">
+                    <!-- Members will appear here -->
+                </div>
+
+                <button type="button" class="secondary-button" id="addMember">+ Add Member</button>
+            </div>
+            <div class="form-actions">
+                <a href="index.html" class="cancel-button">Cancel</a>
+                <button type="submit" class="primary-button">Create Trip →</button>
+            </div>
+        </form>
+        <p><strong>&copy; VIVEK</strong></p>
+    </main>
+    <script src="add-trip.js"></script>
+</body>
+</html>

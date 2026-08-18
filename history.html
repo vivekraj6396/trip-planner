@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trip History - Trip Planner</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="logo.png" type="image/x-icon">
+</head>
+<body>
+
+<aside class="sidebar">
+    <div class="logo">✈️ Trip Planner</div>
+    <nav>
+        <a href="index.html">🏠 <span>Home</span></a>
+        <a href="add-trip.html">🧳 <span>My Trips</span></a>
+        <a href="expenses.html">💰 <span>Expenses</span></a>
+        <a href="calendar.html">📅 <span>Calendar</span></a>
+        <a href="locations.html">📍 <span>Locations</span></a>
+        <a href="history.html" class="active">🕘 <span>History</span></a>
+    </nav>
+</aside>
+
+<main class="main">
+    <header class="topbar">
+        <h2>Trip History</h2>
+        <a href="index.html" class="back-link">← Dashboard</a>
+    </header>
+
+    <section class="page-intro">
+        <h1>Your Travel History 🕘</h1>
+        <p>Keep track of all your previous trips, expenses and destinations.</p>
+    </section>
+
+    <section class="history-summary">
+        <div class="history-summary-card">
+            <div class="history-summary-icon">🧳</div>
+            <div>
+                <span>Total Trips</span>
+                <strong id="historyTrips">0</strong>
+            </div>
+        </div>
+        <div class="history-summary-card">
+            <div class="history-summary-icon">📍</div>
+            <div>
+                <span>Places Visited</span>
+                <strong id="historyPlaces">0</strong>
+            </div>
+        </div>
+        <div class="history-summary-card">
+            <div class="history-summary-icon">💸</div>
+            <div>
+                <span>Total Spent</span>
+                <strong id="historySpent">₹0</strong>
+            </div>
+        </div>
+    </section>
+
+    <section class="form-panel history-search-panel">
+        <div class="history-search">
+            <input type="text" id="historySearch" placeholder="🔍 Search trips or destinations...">
+        </div>
+    </section>
+
+    <section class="form-panel">
+        <div class="panel-header">
+            <div>
+                <h2>🕘 Previous Trips</h2>
+                <p class="section-text">All your saved trips.</p>
+            </div>
+            <a href="add-trip.html">+ Add Trip</a>
+        </div>
+        <div id="historyList">
+            <div class="empty-expense">No trips found.</div>
+        </div>
+    </section>
+    <p><strong>&copy; VIVEK</strong></p>
+</main>
+<script src="history.js"></script>
+</body>
+</html>

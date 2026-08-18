@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>Calendar - Trip Planner</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="logo.png" type="image/x-icon">
+    <link
+        rel="icon"
+        href="logo.png"
+        type="image/x-icon"
+    >
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="logo">
+            ✈️ Trip Planner
+        </div>
+        <nav>
+            <a href="index.html">
+                🏠 <span>Home</span>
+            </a>
+            <a href="add-trip.html">
+                🧳 <span>My Trips</span>
+            </a>
+            <a href="expenses.html">
+                💰 <span>Expenses</span>
+            </a>
+            <a
+                href="calendar.html"
+                class="active"
+            >
+                📅 <span>Calendar</span>
+            </a>
+            <a href="locations.html">
+                📍 <span>Locations</span>
+            </a>
+            <a href="history.html">
+                🕘 <span>History</span>
+            </a>
+        </nav>
+    </aside>
+    <main class="main">
+        <header class="topbar">
+            <h2>
+                Calendar
+            </h2>
+            <a
+                href="index.html"
+                class="back-link"
+            >
+                ← Back
+            </a>
+        </header>
+        <section class="page-intro">
+            <h1>
+                Plan your days 📅
+            </h1>
+            <p>
+                Organize activities and schedules
+                for every day of your trip.
+            </p>
+        </section>
+        <section class="form-panel">
+            <h2>
+                🧳 Select Trip
+            </h2>
+            <p class="section-text">
+                Choose a trip to manage its
+                daily schedule.
+            </p>
+            <div class="form-group">
+                <label for="tripSelect">
+                    Your Trip
+                </label>
+                <select id="tripSelect">
+                    <option value="">
+                        Select a trip
+                    </option>
+                </select>
+            </div>
+        </section>
+        <section class="form-panel">
+            <div class="calendar-header">
+                <button
+                    id="previousMonth"
+                    class="calendar-nav"
+                >
+                    ←
+                </button>
+                <h2 id="calendarMonth">
+                    August 2026
+                </h2>
+                <button
+                    id="nextMonth"
+                    class="calendar-nav"
+                >
+                    →
+                </button>
+            </div>
+            <div class="calendar-weekdays">
+                <span>Mon</span>
+                <span>Tue</span>
+                <span>Wed</span>
+                <span>Thu</span>
+                <span>Fri</span>
+                <span>Sat</span>
+                <span>Sun</span>
+            </div>
+            <div
+                id="calendarDays"
+                class="calendar-days"
+            >
+            </div>
+        </section>
+        <section class="form-panel">
+            <div class="selected-date-header">
+                <div>
+                    <h2 id="selectedDateTitle">
+                        Select a date
+                    </h2>
+                    <p class="section-text">
+                        Choose a date from the calendar
+                        to see its schedule.
+                    </p>
+                </div>
+            </div>
+            <form id="activityForm">
+                <div class="two-column">
+                    <div class="form-group">
+                        <label for="activityTime">
+                            Time
+                        </label>
+                        <input
+                            type="time"
+                            id="activityTime"
+                            required
+                        >
+                    </div>
+                    <div class="form-group">
+                        <label for="activityName">
+                            Activity
+                        </label>
+                        <input
+                            type="text"
+                            id="activityName"
+                            placeholder="e.g. Visit beach"
+                            required
+                        >
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="activityLocation">
+                        Location
+                    </label>
+                    <input
+                        type="text"
+                        id="activityLocation"
+                        placeholder="e.g. Baga Beach"
+                    >
+                </div>
+                <div class="form-group">
+                    <label for="activityNote">
+                        Note
+                    </label>
+                    <input
+                        type="text"
+                        id="activityNote"
+                        placeholder="Optional note"
+                    >
+                </div>
+                <button
+                    type="submit"
+                    class="primary-button"
+                >
+                    + Add Activity
+                </button>
+            </form>
+        </section>
+        <section class="form-panel">
+            <div class="panel-header">
+                <div>
+                    <h2>
+                        🕐 Daily Timeline
+                    </h2>
+                    <p class="section-text">
+                        Your activities for the selected day.
+                    </p>
+                </div>
+            </div>
+            <div id="timeline">
+                <div class="empty-expense">
+                    Select a date to see activities.
+                </div>
+            </div>
+        </section>
+        <p><strong>&copy; VIVEK</strong></p>
+    </main>
+    <script src="calendar.js"></script>
+</body>
+</html>

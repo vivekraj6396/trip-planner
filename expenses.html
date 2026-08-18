@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Expenses - Trip Planner</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="logo.png" type="image/x-icon">
+</head>
+<body>
+<aside class="sidebar">
+    <div class="logo">✈️ Trip Planner</div>
+    <nav>
+        <a href="index.html">🏠 <span>Home</span></a>
+        <a href="add-trip.html">🧳 <span>My Trips</span></a>
+        <a href="expenses.html" class="active">💰 <span>Expenses</span></a>
+        <a href="calendar.html">📅 <span>Calendar</span></a>
+        <a href="locations.html">📍 <span>Locations</span></a>
+        <a href="history.html">🕘 <span>History</span></a>
+    </nav>
+</aside>
+
+<main class="main">
+    <header class="topbar">
+        <h2>Expense Calculator</h2>
+        <a href="index.html" class="back-link">← Back</a>
+    </header>
+
+    <section class="page-intro">
+        <h1>Track your trip expenses 💰</h1>
+        <p>Record group expenses and easily calculate everyone's share.</p>
+    </section>
+
+    <section class="form-panel">
+        <h2>🧳 Select Trip</h2>
+        <p class="section-text">Choose the trip for which you want to manage expenses.</p>
+        <div class="form-group">
+            <label for="tripSelect">Your Trip</label>
+            <select id="tripSelect">
+                <option value="">Select a trip</option>
+            </select>
+        </div>
+    </section>
+
+    <section class="expense-summary">
+        <div class="expense-summary-card">
+            <span>💰 Budget</span>
+            <strong id="budgetAmount">₹0</strong>
+        </div>
+        <div class="expense-summary-card">
+            <span>💸 Total Spent</span>
+            <strong id="spentAmount">₹0</strong>
+        </div>
+        <div class="expense-summary-card">
+            <span>💵 Remaining</span>
+            <strong id="remainingAmount">₹0</strong>
+        </div>
+        <div class="expense-summary-card">
+            <span>👥 Members</span>
+            <strong id="memberAmount">0</strong>
+        </div>
+    </section>
+
+    <section class="form-panel">
+        <h2>➕ Add Expense</h2>
+        <p class="section-text">Enter an expense and select who paid for it.</p>
+        <form id="expenseForm">
+            <div class="form-group">
+                <label for="category">Category</label>
+                <select id="category" required>
+                    <option value="">Select category</option>
+                    <option value="Food">🍔 Food</option>
+                    <option value="Vehicle">🚗 Vehicle</option>
+                    <option value="Stay">🏨 Stay</option>
+                    <option value="Activities">🎟️ Activities</option>
+                    <option value="Shopping">🛍️ Shopping</option>
+                    <option value="Other">📦 Other</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="description">Description</label>
+                <input type="text" id="description" placeholder="e.g. Dinner" required>
+            </div>
+
+            <div class="form-group">
+                <label for="expenseAmount">Amount</label>
+                <input type="number" id="expenseAmount" placeholder="e.g. 500" min="1" required>
+            </div>
+
+            <div class="form-group">
+                <label for="paidBy">Paid By</label>
+                <select id="paidBy" required>
+                    <option value="">Select member</option>
+                </select>
+            </div>
+
+            <button type="submit" class="primary-button">Add Expense</button>
+        </form>
+    </section>
+
+    <section class="form-panel">
+        <div class="panel-header">
+            <div>
+                <h2>📋 Expense History</h2>
+                <p class="section-text">Expenses recorded for this trip.</p>
+            </div>
+        </div>
+        <div id="expenseList">
+            <div class="empty-expense">Select a trip to see expenses.</div>
+        </div>
+    </section>
+
+    <section class="form-panel">
+        <h2>👥 Group Expense Split</h2>
+        <p class="section-text">See how much each member paid and how much each person should contribute.</p>
+        <div class="split-summary">
+            <div>
+                <span>Total Expense</span>
+                <strong id="splitTotal">₹0</strong>
+            </div>
+            <div>
+                <span>Members</span>
+                <strong id="splitMembers">0</strong>
+            </div>
+            <div>
+                <span>Share / Person</span>
+                <strong id="sharePerPerson">₹0</strong>
+            </div>
+        </div>
+
+        <div class="member-table">
+            <div class="member-table-header">
+                <span>Member</span>
+                <span>Paid</span>
+                <span>Balance</span>
+                <span>Status</span>
+            </div>
+            <div id="memberSplitList">
+                <div class="empty-expense">Select a trip to calculate the split.</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="form-panel">
+        <h2>💱 Money Exchange Between Members</h2>
+        <p class="section-text">Record money returned between members. This will automatically update their settlement status.</p>
+        <form id="exchangeForm">
+            <div class="two-column">
+                <div class="form-group">
+                    <label for="exchangeFrom">Money Returned By</label>
+                    <select id="exchangeFrom" required>
+                        <option value="">Select member</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="exchangeTo">Money Returned To</label>
+                    <select id="exchangeTo" required>
+                        <option value="">Select member</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="exchangeAmount">Amount Returned</label>
+                <input type="number" id="exchangeAmount" placeholder="e.g. 500" min="0.01" step="0.01" required>
+            </div>
+
+            <button type="submit" class="primary-button">Record Exchange</button>
+        </form>
+    </section>
+
+    <section class="form-panel">
+        <div class="panel-header">
+            <div>
+                <h2>🔄 Money Exchange History</h2>
+                <p class="section-text">Money returned between group members.</p>
+            </div>
+        </div>
+        <div id="exchangeList">
+            <div class="empty-expense">No money exchanges recorded.</div>
+        </div>
+    </section>
+
+    <section class="form-panel" id="settlementPanel">
+        <h2>💸 Suggested Settlement</h2>
+        <p class="section-text">Suggested payments to settle the remaining group expenses.</p>
+        <div id="settlementList">
+            <div class="empty-expense">Settlement will appear here.</div>
+        </div>
+    </section>
+    <p><strong>&copy; VIVEK</strong></p>
+</main>
+<script src="expenses.js"></script>
+</body>
+</html>
